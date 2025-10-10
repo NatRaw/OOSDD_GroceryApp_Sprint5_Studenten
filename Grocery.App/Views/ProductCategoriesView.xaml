@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Grocery.App.Views.ProductCategoriesView"
+             Title="Producten per Categorie">
+    
+    <VerticalStackLayout Padding="10">
+
+        <Label Text="{Binding Category.Name}"
+               FontSize="20"
+               HorizontalOptions="Center"
+               FontAttributes="Bold" />
+
+        <CollectionView ItemsSource="{Binding ProductCategories}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Padding="10" Margin="5"
+                           BorderColor="LightGray"
+                           CornerRadius="10">
+                        <VerticalStackLayout>
+                            <Label Text="{Binding Product.Name}"
+                                   FontSize="18"
+                                   FontAttributes="Bold" />
+
+                            <Label Text="{Binding Product.Id, StringFormat='ID: {0}'}"
+                                   FontSize="14"
+                                   TextColor="Gray"/>
+
+                            <Label Text="{Binding Product.Stock, StringFormat='Voorraad: {0}'}"
+                                   FontSize="14"
+                                   TextColor="Gray"/>
+
+                            <Label Text="{Binding Product.ExpiryDate, StringFormat='Houdbaar tot: {0:dd-MM-yyyy}'}"
+                                   FontSize="14"
+                                   TextColor="Gray"/>
+                        </VerticalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </VerticalStackLayout>
+</ContentPage>
