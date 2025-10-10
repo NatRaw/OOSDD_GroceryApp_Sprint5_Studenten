@@ -13,6 +13,8 @@ namespace Grocery.App
             Routing.RegisterRoute("Login", typeof(LoginView));
             Routing.RegisterRoute(nameof(BestSellingProductsView), typeof(BestSellingProductsView));
             Routing.RegisterRoute(nameof(BoughtProductsView), typeof(BoughtProductsView));
+            //UC12 Register the navigation to ProductCategoriesView
+            Routing.RegisterRoute(nameof(ProductCategoriesView), typeof(ProductCategoriesView));
         }
     }
 }
